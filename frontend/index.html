@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SENTINEL-AUTH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">S|A</div>
+    <div>
+      <div class="brand">SENTINEL<span>-AUTH</span></div>
+      <div class="brand-sub">MFA & Détection d'anomalies IA</div>
+    </div>
+    <div class="badge" id="live-badge">● CONNECTING...</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="grid">
+    <div class="stat">
+      <div class="stat-label">Requêtes / min</div>
+      <div class="stat-value green" id="rpm">—</div>
+      <div class="stat-sub">+20% efficacité</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Anomalies bloquées</div>
+      <div class="stat-value orange" id="blocked">—</div>
+      <div class="stat-sub">depuis démarrage</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Score sécurité</div>
+      <div class="stat-value purple" id="sec-score">—</div>
+      <div class="stat-sub">JWT validations OK</div>
+    </div>
+  </div>
+
+  <!-- MAIN PANELS -->
+  <div class="two-col">
+
+    <!-- ANALYZE FORM -->
+    <div class="panel">
+      <div class="panel-title"><div class="dot dot-green"></div>Analyser une tentative de connexion</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Adresse IP</label>
+          <input type="text" id="f-ip" placeholder="ex: 45.33.102.1">
+        </div>
+        <div class="field">
+          <label>Utilisateur</label>
+          <input type="text" id="f-user" placeholder="ex: admin">
+        </div>
+        <div class="field">
+          <label>Heure (0–23)</label>
+          <input type="number" id="f-hour" min="0" max="23" placeholder="ex: 3">
+        </div>
+        <div class="field">
+          <label>Jour semaine (0=Lun)</label>
+          <input type="number" id="f-day" min="0" max="6" placeholder="ex: 6">
+        </div>
+        <div class="field" style="grid-column:span 2">
+          <label>Score géo-anomalie (0.0 – 1.0)</label>
+          <input type="range" id="f-geo" min="0" max="1" step="0.01" value="0.1">
+          <span id="f-geo-val" class="range-val">0.10</span>
+        </div>
+      </div>
+      <button class="btn-analyze" id="btn-analyze" onclick="analyze()">⚡ Analyser</button>
+
+      <!-- RESULT -->
+      <div id="result-box" class="result-box hidden">
+        <div class="result-header">
+          <span id="result-decision" class="result-decision"></span>
+          <span id="result-risk" class="result-risk"></span>
+        </div>
+        <div id="result-reason" class="result-reason"></div>
+        <div id="result-details" class="result-details"></div>
+      </div>
+    </div>
+
+    <!-- MODELS + ANOMALIES -->
+    <div class="panel">
+      <div class="panel-title"><div class="dot dot-amber"></div>Modèles pré-entraînés (IsolationForest)</div>
+      <div class="bar-row"><span class="bar-label">Comportement</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--accent)" id="b1"></div></div><span class="bar-pct">94%</span></div>
+      <div class="bar-row"><span class="bar-label">Géoloc</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--accent2)" id="b2"></div></div><span class="bar-pct">87%</span></div>
+      <div class="bar-row"><span class="bar-label">Horaire</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:#f59e0b" id="b3"></div></div><span class="bar-pct">91%</span></div>
+      <div class="bar-row"><span class="bar-label">Fréquence</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--warn)" id="b4"></div></div><span class="bar-pct">79%</span></div>
+
+      <div style="margin-top:18px">
+        <div class="panel-title"><div class="dot dot-red"></div>Journal d'analyse</div>
+        <div id="logs">
+          <div class="log-empty">Lancez une analyse pour voir les résultats ici.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <div class="panel" style="margin-bottom:1.2rem">
+    <div class="panel-title"><div class="dot dot-green"></div>Activité d'authentification — 60 dernières secondes</div>
+    <div class="canvas-wrap"><canvas id="chart"></canvas></div>
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span>FastAPI <b>v0.115</b></span>
+    <span>Docker <b id="docker-status">—</b></span>
+    <span>JWT <b>HS256</b></span>
+    <span>sklearn <b>IsolationForest</b></span>
+    <span style="margin-left:auto;color:var(--accent)">● Hackathon AI-DAY 2024</span>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
